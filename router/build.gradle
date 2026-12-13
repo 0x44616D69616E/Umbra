@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'org.veil.router'
+    compileSdk { version = release(37) { minorApiLevel = 0 } }
+    defaultConfig { applicationId 'org.veil.router'; minSdk 29; targetSdk 35; versionCode 18; versionName '0.2.5' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes { release { minifyEnabled false } }
+    packaging { jniLibs { useLegacyPackaging = true; keepDebugSymbols += ['**/librouter_i2pd.so'] } }
+}

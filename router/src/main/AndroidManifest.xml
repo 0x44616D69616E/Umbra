@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <permission android:name="org.veil.permission.GUARD" android:protectionLevel="signature"/>
+    <queries><package android:name="org.veil.browser"/><package android:name="org.hush.messenger"/><package android:name="org.shadowboard.app"/><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
+    <application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:label="Umbra" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security_config" android:extractNativeLibs="true">
+        <activity android:name=".GuardActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+        <activity android:name=".RouterSettingsActivity" android:exported="false"/><activity android:name=".StartActivity" android:exported="true" android:permission="org.veil.permission.GUARD"/>
+        <service android:name=".GuardService" android:permission="android.permission.BIND_VPN_SERVICE" android:exported="true" android:foregroundServiceType="specialUse"><intent-filter><action android:name="android.net.VpnService"/></intent-filter><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Local I2P application network isolation"/></service>
+        <provider android:name=".GuardProvider" android:authorities="org.veil.router.guard" android:exported="true" android:permission="org.veil.permission.GUARD"/>
+    </application>
+</manifest>
