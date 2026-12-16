@@ -68,6 +68,18 @@ The suite uses signature-protected status/control IPC with package, UID, signer 
 
 **Validation status:** This release has not undergone an independent security audit. Live network isolation and full device interoperability have not been independently verified. Do not rely on unvalidated protections for high-risk activity. No runtime post-quantum channel is implemented.
 
+## Verify official APKs
+
+Official APK file SHA-256:
+
+`d68d4a38c91e00a1f3b066d60437b39cfe6db695c0c1eabe23614da658d3b580`
+
+Official APK signing certificate SHA-256:
+
+`8895bcfc9c9883ecd7d36e8b02543a87333940527baf5c3a8fee882316c80847`
+
+Use `apksigner verify --print-certs` on the downloaded APK and compare the certificate SHA-256 digest with a separately trusted fingerprint. This is the certificate digest, not the APK file hash. Self-built APKs use your own signing certificate.
+
 ## Build from source
 
 See [build documentation](docs/BUILD.md). Use a single persistent suite signing certificate for all four applications. Existing suite installations signed with that certificate can be updated without uninstalling; differently signed legacy installs require a one-time migration. Back up wanted data, and disable old VPN lockdown before uninstalling an old router. Never regenerate an existing key or publish its private material.
